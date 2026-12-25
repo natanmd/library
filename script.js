@@ -1,14 +1,73 @@
 const library = [];
 
 function Book (title, author, pageNumber, hasBeenRead) {
+    if (!new.target) {
+        throw Error("You must use the 'new' operator to call the constructor");
+    }
+
     this.title = title;
     this.author = author;
     this.pageNumber = pageNumber;
     this.hasBeenRead = hasBeenRead;
     this.id = crypto.randomUUID();
+
+    this.info = function() {
+        return `${this.title} by ${this.author}, ${pageNumber} pages, ${hasBeenRead ? "read already." : "not read yet."}`;      
+    }
 }
 
 function addBookToLibrary(title, author, pageNumber, hasBeenRead) {
     let book = new Book(title, author, pageNumber, hasBeenRead);
+    // console.log("created book\n");
     library.push(book);
+    // console.log("added book to lib");
 }
+
+function convertObjectToCard(book) {
+    console.log(book.title);
+    const bookCard = document.createElement("div");
+
+    // title
+    let textSpan = document.createElement("span");
+    textSpan.classList.add("title");
+    textSpan.textContent = book.title;
+    bookCard.appendChild(textSpan);
+
+    // author
+    textSpan = document.createElement("span");
+    textSpan.classList.add("author");
+    textSpan.textContent = book.author;
+    bookCard.appendChild(textSpan);
+
+    // pages
+    textSpan = document.createElement("span");
+    textSpan.classList.add("page-number");
+    textSpan.textContent = book.pageNumber + " pages";
+    bookCard.appendChild(textSpan);
+
+    // read?
+    textSpan = document.createElement("span");
+    textSpan.classList.add("read-boolean");
+    textSpan.textContent = `Read: ${book.hasBeenRead ? "yes" : "no"}`;
+    bookCard.appendChild(textSpan);
+
+    return bookCard;
+}
+
+function displayBooks() {
+    const container = document.querySelector(".book-container");
+
+    for(const book of library) {
+        console.log(book);
+        const bookCard = convertObjectToCard(book);
+        bookCard.classList.add("card");
+        container.appendChild(bookCard);
+    }
+}
+
+// let PJO = new Book("PJO", "Rick Riordan", 250, true);
+// console.log(PJO.info());
+
+addBookToLibrary("PJO", "Rick Riordan", 250, true);
+
+displayBooks();
