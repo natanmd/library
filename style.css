@@ -9,10 +9,16 @@ body {
     min-height: 100vh;
 }
 
+#add-book-button {
+    font-size: 1rem;
+    padding: 5px 10px;
+    margin: 2rem 0 0 1.5rem;
+}
+
 .book-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    padding: 20px;
+    padding: 1.5rem;
 }
 
 .book-container > .card {
@@ -26,7 +32,7 @@ body {
     border-radius: 8px;
 }
 
-.card > .title {
+.card > .book-title {
     font-size: 1.2em;
     font-weight: bold;
     margin-bottom: auto;
@@ -37,4 +43,36 @@ body {
 .card > .read-boolean {
     font-size: 0.8em;
     color: lightgray;
+}
+
+.add-book-prompt {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    height: max-content;
+
+    border: none;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.add-book-prompt:focus {
+    outline: none;
+}
+
+#adding-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#adding-form input,
+#adding-form fieldset {
+    margin-bottom: 10px;
+}
+
+#adding-form button {
+    align-self: flex-end;
+    padding: 2px 8px;
 }

@@ -29,7 +29,7 @@ function convertObjectToCard(book) {
 
     // title
     let textSpan = document.createElement("span");
-    textSpan.classList.add("title");
+    textSpan.classList.add("book-title");
     textSpan.textContent = book.title;
     bookCard.appendChild(textSpan);
 
@@ -68,6 +68,12 @@ function displayBooks() {
 // let PJO = new Book("PJO", "Rick Riordan", 250, true);
 // console.log(PJO.info());
 
-addBookToLibrary("PJO", "Rick Riordan", 250, true);
+addBookToLibrary("PJO", "Riordan, Rick", 250, true);
 
 displayBooks();
+
+
+const dialog = document.querySelector(".add-book-prompt");
+const addBookButton = document.getElementById("add-book-button");
+
+addBookButton.addEventListener("click", () => dialog.showModal());

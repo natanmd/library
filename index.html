@@ -7,8 +7,38 @@
     </head>
     
     <body>
-        <div class="book-container"></div>
+        <button type="button" id="add-book-button">Add book</button>
 
+        <div class="book-container"></div>
+        <dialog class="add-book-prompt" closedby="none" >
+
+            <form method="dialog" id="adding-form">
+                
+                <label for="form-book-title">Book Title:</label>
+                <input type="text" id="form-book-title" required>
+
+                <label for="form-author-first-name">Author's First Name:</label>
+                <input type="text" id="form-author-first-name" required>
+
+                <label for="form-author-last-name">Author's Last Name:</label>
+                <input type="text" id="form-author-last-name" required>
+
+                <label for="form-page-number">Number of pages:</label>
+                <input type="number" id="form-page-number" min="20" max="2000" required>
+
+                <fieldset>
+                    <legend>Have you read it?</legend>
+
+                    <label for="form-read-yes">Yes</label>
+                    <input type="radio" id="form-read-yes" name="read-boolean" value="Yes" checked>
+`
+                    <label for="form-read-no">No</label>
+                    <input type="radio" id="form-read-no" name="read-boolean" value="No">
+                </fieldset>
+                <button type="submit">submit</button>
+            </form>
+
+        </dialog>
         <script src="script.js"></script>
     </body>
 </html>
