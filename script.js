@@ -24,9 +24,17 @@ function addBookToLibrary(title, author, pageNumber, hasBeenRead) {
     // console.log("added book to lib");
 }
 
+function handleBookCardDeletion(book, bookCard) {
+    const index = display.findIndex(() => bookCard.dataset.id === book.id);
+    display.splice(index, 1);
+    library.splice(index, 1);
+    bookCard.parentNode.removeChild(bookCard);
+}
+
 function convertObjectToCard(book) {
     // console.log(book.title);
     const bookCard = document.createElement("div");
+    bookCard.setAttribute("data-id", book.id);
 
     // title
     let textSpan = document.createElement("span");
@@ -52,6 +60,13 @@ function convertObjectToCard(book) {
     textSpan.textContent = `Read: ${book.hasBeenRead ? "Yes" : "No"}`;
     bookCard.appendChild(textSpan);
 
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("delete-book-button");
+    deleteButton.setAttribute("type", "button");
+    deleteButton.textContent = "Delete book";
+    deleteButton.addEventListener("click", () => handleBookCardDeletion(book, bookCard));
+    bookCard.appendChild(deleteButton);
+
     return bookCard;
 }
 
@@ -67,9 +82,6 @@ function displayBooks() {
         container.appendChild(bookCard);
     }
 }
-
-// let PJO = new Book("PJO", "Rick Riordan", 250, true);
-// console.log(PJO.info()); 
 
 const dialog = document.querySelector(".add-book-prompt");
 const addBookButton = document.getElementById("add-book-button");

@@ -17,8 +17,9 @@ body {
 
 .book-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     padding: 1.5rem;
+    gap: 1rem;
 }
 
 .book-container > .card {
@@ -43,6 +44,13 @@ body {
 .card > .read-boolean {
     font-size: 0.8em;
     color: lightgray;
+}
+
+.card > .delete-book-button {
+    padding: 5px 10px;
+    background-color: crimson;
+    color: white;
+    align-self: flex-end;
 }
 
 .add-book-prompt {
