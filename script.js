@@ -17,6 +17,15 @@ function Book (title, author, pageNumber, hasBeenRead) {
     }
 }
 
+Book.prototype.toggleRead = function() {
+    // changes read status on the library array and on page display
+    this.hasBeenRead = this.hasBeenRead ? false : true;
+    
+    const card = (display.find((item) => item[0].dataset.id === this.id))[0];
+    const readElementSpan = card.querySelector(".read-boolean");
+    readElementSpan.textContent = `Read: ${this.hasBeenRead ? "Yes" : "No"}`;
+}
+
 function addBookToLibrary(title, author, pageNumber, hasBeenRead) {
     let book = new Book(title, author, pageNumber, hasBeenRead);
     // console.log("created book\n");
@@ -60,6 +69,13 @@ function convertObjectToCard(book) {
     textSpan.textContent = `Read: ${book.hasBeenRead ? "Yes" : "No"}`;
     bookCard.appendChild(textSpan);
 
+    const readToggleButton = document.createElement("button");
+    readToggleButton.classList.add("read-toggle-button");
+    readToggleButton.setAttribute("type", "button");
+    readToggleButton.textContent = "Toggle read status";
+    readToggleButton.addEventListener("click", () => book.toggleRead());
+    bookCard.appendChild(readToggleButton);
+
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("delete-book-button");
     deleteButton.setAttribute("type", "button");
@@ -73,11 +89,15 @@ function convertObjectToCard(book) {
 function displayBooks() {
     const container = document.querySelector(".book-container");
 
-    for(const book of library) {
-        if(display.includes(book.id)) continue;
-        // console.log(book);
+    outer: for(const book of library) {
+        // makes sure to not have any duplicates
+        for(const elementArray of display){
+            if(elementArray.includes(book.id)) continue outer;
+        }
+
+        // displays the book on the page
         const bookCard = convertObjectToCard(book);
-        display.push(book.id);
+        display.push([bookCard, book.id]);
         bookCard.classList.add("card");
         container.appendChild(bookCard);
     }

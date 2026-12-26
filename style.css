@@ -51,6 +51,28 @@ body {
     background-color: crimson;
     color: white;
     align-self: flex-end;
+    border: 1px solid darkred;
+    border-radius: 8px;
+}
+
+.card > .delete-book-button:hover {
+    background-color: darkred;
+    cursor: pointer;
+}
+
+.card > .read-toggle-button {
+    padding: 5px 10px;
+    background-color: greenyellow;
+    color: black;
+    align-self: flex-start;
+    border: 1px solid green;
+    border-radius: 8px;
+    font-size: 0.5rem;
+}
+
+.card > .read-toggle-button:hover {
+    background-color: green;
+    cursor: pointer;
 }
 
 .add-book-prompt {
