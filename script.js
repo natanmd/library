@@ -24,7 +24,7 @@ function addBookToLibrary(title, author, pageNumber, hasBeenRead) {
 }
 
 function convertObjectToCard(book) {
-    console.log(book.title);
+    // console.log(book.title);
     const bookCard = document.createElement("div");
 
     // title
@@ -48,7 +48,7 @@ function convertObjectToCard(book) {
     // read?
     textSpan = document.createElement("span");
     textSpan.classList.add("read-boolean");
-    textSpan.textContent = `Read: ${book.hasBeenRead ? "yes" : "no"}`;
+    textSpan.textContent = `Read: ${book.hasBeenRead ? "Yes" : "No"}`;
     bookCard.appendChild(textSpan);
 
     return bookCard;
@@ -58,7 +58,7 @@ function displayBooks() {
     const container = document.querySelector(".book-container");
 
     for(const book of library) {
-        console.log(book);
+        // console.log(book);
         const bookCard = convertObjectToCard(book);
         bookCard.classList.add("card");
         container.appendChild(bookCard);
@@ -66,14 +66,39 @@ function displayBooks() {
 }
 
 // let PJO = new Book("PJO", "Rick Riordan", 250, true);
-// console.log(PJO.info());
-
-addBookToLibrary("PJO", "Riordan, Rick", 250, true);
-
-displayBooks();
-
+// console.log(PJO.info()); 
 
 const dialog = document.querySelector(".add-book-prompt");
 const addBookButton = document.getElementById("add-book-button");
 
 addBookButton.addEventListener("click", () => dialog.showModal());
+
+function handleFormSubmission() {
+    const title = document.getElementById("form-book-title");
+    console.log(title);
+    const bookTitle = title.value;
+    console.log(bookTitle);
+
+    const first = document.getElementById("form-author-first-name");
+    const authorFirst = first.value;
+
+    const last = document.getElementById("form-author-last-name");
+    const authorLast = last.value;
+
+    const pageNum = document.getElementById("form-page-number");
+    const pages = pageNum.value;
+
+    const readSelec = document.querySelector('input[name="read-boolean"]:checked');
+    const read = (readSelec.value === "Yes") ? true : false;
+
+    addBookToLibrary(bookTitle, `${authorLast}, ${authorFirst}`, pages, read);
+    displayBooks();
+}   
+
+const submitButton = document.getElementById("form-submit-button");
+
+submitButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    dialog.close();
+    handleFormSubmission();
+    })
