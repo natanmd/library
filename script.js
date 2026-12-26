@@ -1,4 +1,5 @@
 const library = [];
+const display = [];
 
 function Book (title, author, pageNumber, hasBeenRead) {
     if (!new.target) {
@@ -58,8 +59,10 @@ function displayBooks() {
     const container = document.querySelector(".book-container");
 
     for(const book of library) {
+        if(display.includes(book.id)) continue;
         // console.log(book);
         const bookCard = convertObjectToCard(book);
+        display.push(book.id);
         bookCard.classList.add("card");
         container.appendChild(bookCard);
     }
@@ -75,9 +78,7 @@ addBookButton.addEventListener("click", () => dialog.showModal());
 
 function handleFormSubmission() {
     const title = document.getElementById("form-book-title");
-    console.log(title);
     const bookTitle = title.value;
-    console.log(bookTitle);
 
     const first = document.getElementById("form-author-first-name");
     const authorFirst = first.value;
