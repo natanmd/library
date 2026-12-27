@@ -14,8 +14,12 @@ function Book (title, author, pageNumber, hasBeenRead) {
     this.id = crypto.randomUUID();
 
     this.info = function() {
-        return `${this.title} by ${this.author}, ${pageNumber} pages, ${hasBeenRead ? "read already." : "not read yet."}`;      
+        return `${this.title} by ${this.author}, ${this.pageNumber} pages, ${this.hasBeenRead ? "read already." : "not read yet."}`;      
     }
+}
+
+Book.prototype.info = function() {
+    return `${this.title} by ${this.author}, ${this.pageNumber} pages, ${this.hasBeenRead ? "read already." : "not read yet."}`;
 }
 
 Book.prototype.toggleRead = function() {
@@ -30,10 +34,6 @@ Book.prototype.toggleRead = function() {
 function addBookToLibrary(title, author, pageNumber, hasBeenRead) {
     let book = new Book(title, author, pageNumber, hasBeenRead);
     library.push(book);
-}
-
-function handleBookCardDeletion(book) {
-    
 }
 
 function convertObjectToCard(book) {
@@ -128,7 +128,8 @@ function handleFormSubmission() {
 
 const submitButton = document.getElementById("form-submit-button");
 submitButton.addEventListener("click", (e) => {
-    e.preventDefault();
+    // preventDefault turns off form validation, change it later
+    e.preventDefault(); 
     dialog.close();
     handleFormSubmission();
 });

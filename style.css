@@ -41,7 +41,7 @@ body {
 .card > .page-number,
 .card > .read-boolean {
     font-size: 0.8em;
-    color: darkgray;
+    color: brown;
 }
 
 .card > .delete-book-button {
@@ -65,7 +65,7 @@ body {
     align-self: flex-start;
     border: 1px solid green;
     border-radius: 8px;
-    font-size: 0.5rem;
+    font-size: 0.7rem;
 }
 
 .card > .read-toggle-button:hover {
@@ -127,17 +127,17 @@ body {
 }
 
 .confirmation-dialog #deletion-yes {
-    background-color: lime;
-}
-
-.confirmation-dialog #deletion-no {
     background-color: crimson;
 }
 
+.confirmation-dialog #deletion-no {
+    background-color: lime;
+}
+
 .confirmation-dialog #deletion-yes:hover {
-    background-color: green;
+    background-color: darkred;
 }
 
 .confirmation-dialog #deletion-no:hover {
-    background-color: darkred;
+    background-color: green;
 }

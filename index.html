@@ -10,7 +10,7 @@
         <button type="button" id="add-book-button">Add book</button>
 
         <div class="book-container"></div>
-        <dialog class="add-book-prompt" closedby="none" >
+        <dialog class="add-book-prompt" closedby="closerequest">
 
             <form method="dialog" id="adding-form">
                 
@@ -31,7 +31,6 @@
 
                     <label for="form-read-yes">Yes</label>
                     <input type="radio" id="form-read-yes" name="read-boolean" value="Yes" checked>
-`
                     <label for="form-read-no">No</label>
                     <input type="radio" id="form-read-no" name="read-boolean" value="No">
                 </fieldset>
