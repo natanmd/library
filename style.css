@@ -25,10 +25,8 @@ body {
 .book-container > .card {
     display: flex;
     flex-direction: column;
-    /* justify-content: space-around; */
-    /* align-items: flex-start; */
 
-    background-color: purple;
+    background-color: beige;
     padding: 8px;
     border-radius: 8px;
 }
@@ -43,7 +41,7 @@ body {
 .card > .page-number,
 .card > .read-boolean {
     font-size: 0.8em;
-    color: lightgray;
+    color: darkgray;
 }
 
 .card > .delete-book-button {
@@ -105,4 +103,41 @@ body {
 #adding-form button {
     align-self: flex-end;
     padding: 2px 8px;
+}
+
+.confirmation-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    height: max-content;
+
+    border: none;
+    border-radius: 5px;
+    padding: 20px;
+    background-color: beige;
+}   
+
+.confirmation-dialog #deletion-yes,
+.confirmation-dialog #deletion-no {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+.confirmation-dialog #deletion-yes {
+    background-color: lime;
+}
+
+.confirmation-dialog #deletion-no {
+    background-color: crimson;
+}
+
+.confirmation-dialog #deletion-yes:hover {
+    background-color: green;
+}
+
+.confirmation-dialog #deletion-no:hover {
+    background-color: darkred;
 }

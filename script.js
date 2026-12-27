@@ -1,5 +1,6 @@
 const library = [];
 const display = [];
+var bookToDelete = null;
 
 function Book (title, author, pageNumber, hasBeenRead) {
     if (!new.target) {
@@ -28,20 +29,14 @@ Book.prototype.toggleRead = function() {
 
 function addBookToLibrary(title, author, pageNumber, hasBeenRead) {
     let book = new Book(title, author, pageNumber, hasBeenRead);
-    // console.log("created book\n");
     library.push(book);
-    // console.log("added book to lib");
 }
 
-function handleBookCardDeletion(book, bookCard) {
-    const index = display.findIndex(() => bookCard.dataset.id === book.id);
-    display.splice(index, 1);
-    library.splice(index, 1);
-    bookCard.parentNode.removeChild(bookCard);
+function handleBookCardDeletion(book) {
+    
 }
 
 function convertObjectToCard(book) {
-    // console.log(book.title);
     const bookCard = document.createElement("div");
     bookCard.setAttribute("data-id", book.id);
 
@@ -69,6 +64,7 @@ function convertObjectToCard(book) {
     textSpan.textContent = `Read: ${book.hasBeenRead ? "Yes" : "No"}`;
     bookCard.appendChild(textSpan);
 
+    // toggle reading status
     const readToggleButton = document.createElement("button");
     readToggleButton.classList.add("read-toggle-button");
     readToggleButton.setAttribute("type", "button");
@@ -80,7 +76,10 @@ function convertObjectToCard(book) {
     deleteButton.classList.add("delete-book-button");
     deleteButton.setAttribute("type", "button");
     deleteButton.textContent = "Delete book";
-    deleteButton.addEventListener("click", () => handleBookCardDeletion(book, bookCard));
+    deleteButton.addEventListener("click", () => {
+        bookToDelete = book;
+        confirmDialog.showModal();
+    });
     bookCard.appendChild(deleteButton);
 
     return bookCard;
@@ -91,8 +90,8 @@ function displayBooks() {
 
     outer: for(const book of library) {
         // makes sure to not have any duplicates
-        for(const elementArray of display){
-            if(elementArray.includes(book.id)) continue outer;
+        for(const card of display){
+            if(card.includes(book.id)) continue outer;
         }
 
         // displays the book on the page
@@ -105,7 +104,6 @@ function displayBooks() {
 
 const dialog = document.querySelector(".add-book-prompt");
 const addBookButton = document.getElementById("add-book-button");
-
 addBookButton.addEventListener("click", () => dialog.showModal());
 
 function handleFormSubmission() {
@@ -129,9 +127,19 @@ function handleFormSubmission() {
 }   
 
 const submitButton = document.getElementById("form-submit-button");
-
 submitButton.addEventListener("click", (e) => {
     e.preventDefault();
     dialog.close();
     handleFormSubmission();
-    })
+});
+
+const confirmDialog = document.querySelector(".confirmation-dialog");
+const btnYes = confirmDialog.querySelector("#deletion-yes");
+
+btnYes.addEventListener("click", () => {
+    const index = display.findIndex((item) => item[0].dataset.id === bookToDelete.id);
+
+    display[index][0].parentNode.removeChild(display[index][0]);
+    display.splice(index, 1);
+    library.splice(index, 1);
+});
